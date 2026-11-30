@@ -1917,15 +1917,15 @@ resource "proxmox_virtual_environment_container" "bots" {
 
     disk {
         datastore_id = "local-lvm"
-        size = 5
+        size = 10
     }
 
     cpu {
-        cores = 1
+        cores = 2
     }
 
     memory {
-        dedicated = 1024
+        dedicated = 2560
     }
 
     operating_system {
