@@ -1,8 +1,8 @@
 controller:
   resources:
     requests:
-      cpu: 250m
-      memory: 1Gi
+      cpu: 100m
+      memory: 1536Mi
     limits:
       memory: 2Gi
 

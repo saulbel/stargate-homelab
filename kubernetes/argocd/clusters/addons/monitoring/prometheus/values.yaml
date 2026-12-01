@@ -6,10 +6,10 @@ prometheus:
   prometheusSpec:
     resources:
       requests:
-        cpu: 100m
-        memory: 512Mi
-      limits:
+        cpu: 50m
         memory: 1Gi
+      limits:
+        memory: 1536Mi
     remoteWrite: 
       - url: "http://ubuntu-arm.tailscale.svc.cluster.local:9090/api/v1/write"
 

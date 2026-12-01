@@ -66,13 +66,20 @@ backupsEnabled: true
 snapshotsEnabled: false
 deployNodeAgent: true
 
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
 nodeAgent:
   podVolumePath: /var/lib/kubelet/pods
   priorityClassName: ""
   resources:
     requests:
-      cpu: 100m
-      memory: 256Mi
+      cpu: 50m
+      memory: 128Mi
     limits:
       cpu: 1000m
       memory: 1024Mi
