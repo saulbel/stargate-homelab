@@ -30,7 +30,7 @@ Rancher creates the K3s nodes. See [Kubernetes](/kubernetes/README.md#self-hoste
 ### LXCs
 - [Adguard](/docker/adguard): Adblock + DNS server
 - [Amule](/docker/amule): P2P downloads
-- Bots: Telegram bots (LXC 129)
+- Bots: Telegram bots
 - [Bookstack](/docker/bookstack): Wiki
 - [Caddy](/docker/caddy): Reverse proxy
 - [Deluge](/docker/deluge): Torrent downloads
@@ -40,9 +40,9 @@ Rancher creates the K3s nodes. See [Kubernetes](/kubernetes/README.md#self-hoste
 - [Jackett](/docker/jackett): Trackers
 - [Kavita](/docker/kavita): Library
 - [Minio](/docker/minio): S3 storage
-- [NFS](/automation/terraform/lxc.tf): NFS server for the K3s CSI driver (LXC 126)
-- PBS: Proxmox Backup Server (LXC 109)
-- [Playground](/docker/playground): Test LXC (LXC 121)
+- [NFS](/automation/terraform/lxc.tf): NFS server for the K3s CSI driver
+- PBS: Proxmox Backup Server
+- [Playground](/docker/playground): Test LXC
 - [Plex](/docker/plex): Media player
 - [Radarr](/docker/radarr): Movie manager
 - [Rancher](/docker/rancher): Kubernetes management
@@ -62,9 +62,7 @@ While I don't recommend heavy customization of the Proxmox host, I do use a coup
 
 ## PBS Datastore
 
-The PBS datastore is an NFS export on `ubuntu-arm` (OCI), reached through Tailscale and bind-mounted in the LXC 109. If the LXC starts before the mount, PBS sees an empty folder and the backups fail. After a power cut the router can also take longer than Proxmox to come up.
-
-For this reason fstab does not mount it at boot (`noauto`) and the LXC has `start_on_boot = false`. A systemd unit mounts the export, retries every 30 seconds until it works, and then starts the LXC.
+The datastore is an NFS export from `ubuntu-arm` over Tailscale. A systemd unit mounts it, retries until it works, and then starts the LXC, so PBS never starts with an empty datastore.
 
 `/etc/fstab`:
 
@@ -92,11 +90,6 @@ TimeoutStartSec=180
 
 [Install]
 WantedBy=multi-user.target
-```
-
-```sh
-systemctl daemon-reload
-systemctl enable --now pbs-datastore.service
 ```
 
 ---
