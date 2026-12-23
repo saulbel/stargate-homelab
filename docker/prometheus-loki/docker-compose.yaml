@@ -6,7 +6,7 @@ services:
     env_file: .env
     restart: unless-stopped
     ports:
-      - 9090:9090
+      - 100.71.1.46:9090:9090
     volumes:
       - prometheus-data:/prometheus
       - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
@@ -22,7 +22,7 @@ services:
     container_name: nodeexporter
     restart: unless-stopped
     ports:
-      - 9100:9100
+      - 100.71.1.46:9100:9100
     volumes:
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
@@ -38,7 +38,7 @@ services:
     container_name: grafana
     restart: unless-stopped
     ports:
-      - 3000:3000
+      - 100.71.1.46:3000:3000
     volumes:
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
       - grafana-data:/var/lib/grafana
@@ -47,7 +47,7 @@ services:
     image: grafana/loki:latest
     container_name: loki
     ports:
-      - "3100:3100"
+      - "100.71.1.46:3100:3100"
     restart: unless-stopped
     volumes:
       - loki-data:/loki
