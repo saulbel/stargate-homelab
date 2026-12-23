@@ -1885,7 +1885,7 @@ resource "proxmox_virtual_environment_container" "bots" {
     vm_id = 129
     description = "bots lxc"
     unprivileged = true
-    start_on_boot = false
+    start_on_boot = true
     started = true
 
     features {
