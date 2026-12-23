@@ -60,6 +60,47 @@ While I don't recommend heavy customization of the Proxmox host, I do use a coup
 
 ---
 
+## PBS Datastore
+
+The PBS datastore is an NFS export on `ubuntu-arm` (OCI), reached through Tailscale and bind-mounted in the LXC 109. If the LXC starts before the mount, PBS sees an empty folder and the backups fail. After a power cut the router can also take longer than Proxmox to come up.
+
+For this reason fstab does not mount it at boot (`noauto`) and the LXC has `start_on_boot = false`. A systemd unit mounts the export, retries every 30 seconds until it works, and then starts the LXC.
+
+`/etc/fstab`:
+
+```
+100.71.1.46:/mnt/nfs /mnt/nfs-oci/ nfs nfsvers=3,defaults,_netdev,noauto 0 0
+```
+
+`/etc/systemd/system/pbs-datastore.service`:
+
+```ini
+[Unit]
+Description=Mount the OCI NFS export and start the PBS container
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service pve-guests.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'mountpoint -q /mnt/nfs-oci || mount /mnt/nfs-oci'
+ExecStart=/bin/sh -c 'pct status 109 | grep -q running || pct start 109'
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```sh
+systemctl daemon-reload
+systemctl enable --now pbs-datastore.service
+```
+
+---
+
 ## Proxmox Metrics
 
 I use [PVE exporter](/observability/prometheus/README.md) to expose all metrics from Proxmox VMs and LXCs.

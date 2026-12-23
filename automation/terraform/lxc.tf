@@ -9,7 +9,7 @@ resource "proxmox_virtual_environment_container" "pbs" {
     vm_id = 109
     description = "pbs lxc"
     unprivileged = false
-    start_on_boot = true
+    start_on_boot = false # pbs-datastore.service on the host starts it, see proxmox/README.md
 
     features {
         nesting = true
