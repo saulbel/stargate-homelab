@@ -92,6 +92,15 @@ TimeoutStartSec=180
 WantedBy=multi-user.target
 ```
 
+On shutdown, Tailscale must stop after the guests. If it stops first, the PBS unmount hangs and blocks the reboot.
+
+`/etc/systemd/system/pve-guests.service.d/tailscale.conf`:
+
+```ini
+[Unit]
+After=tailscaled.service
+```
+
 ---
 
 ## Proxmox Metrics
