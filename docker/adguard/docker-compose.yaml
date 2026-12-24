@@ -14,7 +14,7 @@ networks:
 services:
   adguardhome:
     container_name: adguardhome
-    image: adguard/adguardhome:v1.0.0
+    image: adguard/adguardhome:v1.0.2
     restart: unless-stopped
     networks:
       dockervlan:
